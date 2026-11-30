@@ -14,4 +14,4 @@ datasets
 soundfile
 torch
 python-multipart
-pyarrow
+pyarrowpython-dotenv

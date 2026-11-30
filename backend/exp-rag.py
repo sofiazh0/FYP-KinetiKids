@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python
 # coding: utf-8
 
@@ -207,7 +208,7 @@ from pinecone import Pinecone, ServerlessSpec
 # In[21]:
 
 
-pc_api_key = "9bf699ce-092d-48a9-8526-a219a8e3d509"
+pc_api_key = os.environ["PINECONE_API_KEY"]
 pc = Pinecone(api_key=pc_api_key)
 
 
@@ -318,7 +319,7 @@ from langchain_groq import ChatGroq
 # In[29]:
 
 
-groq_api_key = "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"
+groq_api_key = os.environ["GROQ_API_KEY"]
 
 
 # In[30]:

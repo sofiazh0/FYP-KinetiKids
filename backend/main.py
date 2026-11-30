@@ -11,6 +11,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import PyPDF2
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 from huggingface_hub import InferenceClient
 from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
 from datasets import load_dataset
@@ -119,8 +122,9 @@ os.makedirs(UPLOAD_DIR_VN, exist_ok=True)
 
 stt_bool = False
 warnings.filterwarnings("ignore")
-API_KEY = "Bearer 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"
-pc_api_key = "pcsk_31Tgvd_AJhUWXnW9h8uYe33aTYaVw6RdsBd4RkmCs4dr42g9G2UeNQnkaHY6qC4HyXNbFS"
+HUGGINGFACE_API_KEY = os.environ["HUGGINGFACE_API_KEY"]
+API_KEY = f"Bearer {HUGGINGFACE_API_KEY}"
+pc_api_key = os.environ["PINECONE_API_KEY"]
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 pc = Pinecone(api_key=pc_api_key)
 API_URL = "HuggingFaceTB/SmolLM2-1.7B-Instruct"
@@ -135,23 +139,23 @@ global_quiz_data = {
 
 # Initialize the Hugging Face Inference Client for VTT
 client_vtt = InferenceClient(
-    api_key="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",
+    api_key=HUGGINGFACE_API_KEY,
 )
 
 
 # Initialize the Hugging Face client for EVAL MODE
 client_eval = InferenceClient(
     provider="hyperbolic", 
-    api_key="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"
+    api_key=HUGGINGFACE_API_KEY
 )
 
 client = InferenceClient(
     provider="together",
-    api_key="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"
+    api_key=HUGGINGFACE_API_KEY
 )
 
 client_asr = InferenceClient(
-    api_key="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"
+    api_key=HUGGINGFACE_API_KEY
 )
 headers = {"Authorization": API_KEY}
 app = FastAPI()

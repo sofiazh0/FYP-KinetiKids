@@ -244,7 +244,10 @@ Create a `.env` file in the backend directory:
 MONGODB_URI=mongodb://localhost:27017/
 HUGGINGFACE_API_KEY=your_huggingface_key
 PINECONE_API_KEY=your_pinecone_key
+GROQ_API_KEY=your_groq_key
 ```
+
+See `backend/.env.example` and `frontend/.env.example`. `.env` files are git-ignored.
 
 ### Tesseract Configuration
 If Tesseract is not in your system PATH, update line 180 in `main.py`:
